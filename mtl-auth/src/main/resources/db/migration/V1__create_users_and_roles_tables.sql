@@ -1,0 +1,67 @@
+-- -- Create roles table
+-- IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[roles]') AND type in (N'U'))
+-- BEGIN
+--     CREATE TABLE roles (
+--         id BIGINT IDENTITY(1,1) PRIMARY KEY,
+--         name VARCHAR(50) NOT NULL UNIQUE,
+--         description VARCHAR(255)
+--     );
+-- END;
+--
+-- -- Create users table
+-- IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[users]') AND type in (N'U'))
+-- BEGIN
+--     CREATE TABLE users (
+--         id BIGINT IDENTITY(1,1) PRIMARY KEY,
+--         username VARCHAR(50) NOT NULL UNIQUE,
+--         email VARCHAR(100) NOT NULL UNIQUE,
+--         password VARCHAR(255) NOT NULL,
+--         first_name VARCHAR(50),
+--         last_name VARCHAR(50),
+--         enabled BIT NOT NULL DEFAULT 1,
+--         account_non_locked BIT NOT NULL DEFAULT 1,
+--         account_non_expired BIT NOT NULL DEFAULT 1,
+--         credentials_non_expired BIT NOT NULL DEFAULT 1,
+--         created_at DATETIME2 NOT NULL DEFAULT GETDATE(),
+--         updated_at DATETIME2
+--     );
+-- END;
+--
+-- -- Create user_roles join table
+-- IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[user_roles]') AND type in (N'U'))
+-- BEGIN
+--     CREATE TABLE user_roles (
+--         user_id BIGINT NOT NULL,
+--         role_id BIGINT NOT NULL,
+--         PRIMARY KEY (user_id, role_id),
+--         FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+--         FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE
+--     );
+-- END;
+--
+-- -- Create indexes for better performance
+-- IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name = 'idx_users_username' AND object_id = OBJECT_ID('users'))
+-- BEGIN
+--     CREATE INDEX idx_users_username ON users(username);
+-- END;
+--
+-- IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name = 'idx_users_email' AND object_id = OBJECT_ID('users'))
+-- BEGIN
+--     CREATE INDEX idx_users_email ON users(email);
+-- END;
+--
+-- IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name = 'idx_roles_name' AND object_id = OBJECT_ID('roles'))
+-- BEGIN
+--     CREATE INDEX idx_roles_name ON roles(name);
+-- END;
+--
+-- IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name = 'idx_user_roles_user_id' AND object_id = OBJECT_ID('user_roles'))
+-- BEGIN
+--     CREATE INDEX idx_user_roles_user_id ON user_roles(user_id);
+-- END;
+--
+-- IF NOT EXISTS (SELECT * FROM sys.indexes WHERE name = 'idx_user_roles_role_id' AND object_id = OBJECT_ID('user_roles'))
+-- BEGIN
+--     CREATE INDEX idx_user_roles_role_id ON user_roles(role_id);
+-- END;
+--

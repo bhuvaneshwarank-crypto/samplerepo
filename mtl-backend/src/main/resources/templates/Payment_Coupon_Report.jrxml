@@ -1,0 +1,261 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="Payment_Coupon" language="java" columnCount="1" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="15" bottomMargin="15" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
+	<property name="net.sf.jasperreports.export.xml.start.page.index" value="0"/>
+	<style name="default" default="true" fontName="Arial" fontSize="8.0"/>
+	<style name="bold" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="headerTitle" fontName="Arial" fontSize="11.0" bold="true"/>
+	<style name="sectionHeader" fontName="Arial" fontSize="9.0" bold="true"/>
+	<style name="tableHeader" mode="Opaque" backcolor="#D0D0D0" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="grandTotal" mode="Opaque" backcolor="#E0E0E0" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="paymentHeader" mode="Opaque" backcolor="#D0D0D0" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="centerNormal" hTextAlign="Center" fontName="Arial" fontSize="8.0"/>
+	<style name="black" forecolor="#000000" hTextAlign="Center" fontName="Arial" fontSize="11.0" bold="true"/>
+	<dataset name="MatrixRowsDS" uuid="f1e2d3c4-b5a6-7f8e-9d0c-1b2a3f4e5d6c">
+		<field name="_THIS" class="java.util.List"/>
+	</dataset>
+	<dataset name="ColumnPairsDS" uuid="e1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d">
+		<field name="header" class="java.lang.String"/>
+		<field name="value" class="java.lang.String"/>
+	</dataset>
+	<parameter name="MATRIX_DATA_LIST" class="java.util.List"/>
+	<parameter name="logoPath" class="java.lang.String"/>
+	<parameter name="GRAND_TOTALS_LIST" class="java.util.List"/>
+	<parameter name="paymentCoupon" class="com.hoffensoft.portal_service.dto.PaymentCouponDto"/>
+	<query language="SQL"><![CDATA[]]></query>
+	<field name="_THIS" class="java.util.List"/>
+	<title height="230" splitType="Stretch">
+		<element kind="staticText" uuid="09671745-7fc3-4eae-a0a2-8c726c4d6643" x="530" y="0" width="272" height="12" hTextAlign="Right" style="bold">
+			<text><![CDATA[Lawrence C. Musgrove Associates, Inc.]]></text>
+		</element>
+		<element kind="staticText" uuid="e7ab7b49-b256-4c1d-92d7-22aa4ad31a35" x="530" y="12" width="272" height="12" hTextAlign="Right">
+			<text><![CDATA[P.O. Box 1769]]></text>
+		</element>
+		<element kind="staticText" uuid="a40c30e0-2801-45fd-93a8-89bfdaf06a8a" x="530" y="24" width="272" height="12" hTextAlign="Right">
+			<text><![CDATA[Salem, VA 24153]]></text>
+		</element>
+		<element kind="image" uuid="ad1d88e7-fafd-46b7-8319-fcc3f0f397dd" x="0" y="0" width="160" height="24">
+			<expression><![CDATA[$P{logoPath}]]></expression>
+		</element>
+		<element kind="textField" uuid="4a811407-b19f-4b7e-8cee-24d850d109d3" x="0" y="32" width="500" height="14" style="sectionHeader">
+			<expression><![CDATA["Payment Coupon for " + $P{paymentCoupon}.getEmployerName()]]></expression>
+		</element>
+		<element kind="line" uuid="14300d14-6d83-4e4a-ab81-7aebafe5a767" x="0" y="50" width="802" height="1"/>
+		<element kind="textField" uuid="0237e2fd-b747-4052-85c3-1fcac58c3b41" x="200" y="56" width="400" height="14" hTextAlign="Center" style="headerTitle">
+			<expression><![CDATA[$P{paymentCoupon}.getCustomerName()]]></expression>
+		</element>
+		<element kind="textField" uuid="65a59573-cddf-4a2e-91d0-1fc8be09a2ab" x="200" y="70" width="400" height="14" hTextAlign="Center" style="headerTitle">
+			<expression><![CDATA[$P{paymentCoupon}.getAgreementName()]]></expression>
+		</element>
+		<element kind="staticText" uuid="3366e2a9-2451-4d53-9db3-6c5cecf48387" x="200" y="84" width="400" height="14" hTextAlign="Center" style="headerTitle">
+			<text><![CDATA[Employer Reporting Form]]></text>
+		</element>
+		<element kind="staticText" uuid="2328f411-e32a-44c8-bee2-b2d39371be43" x="0" y="108" width="100" height="12" style="bold">
+			<text><![CDATA[Employer ID:]]></text>
+		</element>
+		<element kind="textField" uuid="684dc933-497c-4e57-886a-e150468ac2c5" x="102" y="108" width="150" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getEmployerId()]]></expression>
+		</element>
+		<element kind="staticText" uuid="85aa102a-3baf-40be-bfaf-1f18dc7f98d6" x="0" y="120" width="100" height="12" style="bold">
+			<text><![CDATA[Contractor:]]></text>
+		</element>
+		<element kind="textField" uuid="4abf15ae-47d9-439f-a856-f9669f2e8213" x="102" y="120" width="200" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getEmployerName()]]></expression>
+		</element>
+		<element kind="staticText" uuid="bddc7358-9af0-4082-825d-c397eb7bc76e" x="0" y="132" width="100" height="12" style="bold">
+			<text><![CDATA[Address:]]></text>
+		</element>
+		<element kind="textField" uuid="83b0d50c-506d-4352-8eeb-5636437a5ac4" x="102" y="132" width="200" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getAddress()]]></expression>
+		</element>
+		<element kind="textField" uuid="07b98652-1cb5-4cc2-a53b-0e0c73b9baed" x="102" y="144" width="200" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getCityStateZip()]]></expression>
+		</element>
+		<element kind="staticText" uuid="23933246-1bb3-4b39-ba95-1dc691cbfc42" x="0" y="156" width="100" height="12" style="bold">
+			<text><![CDATA[Phone:]]></text>
+		</element>
+		<element kind="textField" uuid="4d55c2cc-e83c-4da1-993f-47e9c19d66fa" x="102" y="156" width="200" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getPhone()]]></expression>
+		</element>
+		<element kind="staticText" uuid="cace1f67-cfaf-41df-9a61-a9032bf105eb" x="0" y="168" width="100" height="12" style="bold">
+			<text><![CDATA[Fax:]]></text>
+		</element>
+		<element kind="staticText" uuid="8d595dd7-59c3-49b8-90fd-88962aa3cf15" x="0" y="180" width="120" height="12" style="bold">
+			<text><![CDATA[Contractor License:]]></text>
+		</element>
+		<element kind="staticText" uuid="2cf0059c-adeb-4a4f-b356-d28431ae7508" x="0" y="192" width="100" height="12" style="bold">
+			<text><![CDATA[Business Type:]]></text>
+		</element>
+		<element kind="staticText" uuid="174613e6-91b0-4c4c-a6cd-eedf83b15cd6" x="410" y="108" width="130" height="12" style="bold">
+			<text><![CDATA[Federal ID Number:]]></text>
+		</element>
+		<element kind="textField" uuid="f429c33e-820c-4041-9a42-53bf62cca099" x="542" y="108" width="150" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getFederalID()]]></expression>
+		</element>
+		<element kind="staticText" uuid="af3f3b9e-032d-495a-84b7-1d358f9b045b" x="410" y="120" width="130" height="12" style="bold">
+			<text><![CDATA[Report Period:]]></text>
+		</element>
+		<element kind="textField" uuid="bce56b45-7629-48fc-9b94-7e6ed2e96402" x="542" y="120" width="150" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getReportPeriod()]]></expression>
+		</element>
+		<element kind="staticText" uuid="46031763-1eee-4a66-8439-2a2cf376cd21" x="410" y="132" width="130" height="12" style="bold">
+			<text><![CDATA[EDI Reference Number:]]></text>
+		</element>
+		<element kind="textField" uuid="fc54ad89-c983-4176-9801-42ffbc4de11f" x="542" y="132" width="260" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getEdiReference()]]></expression>
+		</element>
+		<element kind="staticText" uuid="e8a19a12-1c7b-4bd9-aa2b-5e30c013389a" x="410" y="144" width="130" height="12" style="bold">
+			<text><![CDATA[Agreement:]]></text>
+		</element>
+		<element kind="textField" uuid="423d8180-0d0b-4b77-9b54-a6005d16675d" x="542" y="144" width="260" height="24" textAdjust="StretchHeight">
+			<expression><![CDATA[$P{paymentCoupon}.getAgreementName()]]></expression>
+		</element>
+		<element kind="staticText" uuid="6504b611-4bc8-4049-b1fe-82bd073d0e4b" x="410" y="170" width="130" height="12" style="bold">
+			<text><![CDATA[Report Type:]]></text>
+		</element>
+		<element kind="textField" uuid="2a2f62df-6998-4283-90eb-aae750e5db47" x="542" y="170" width="150" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getReportType()]]></expression>
+		</element>
+		<element kind="staticText" uuid="d4e2d992-f2a6-4f48-8b55-feeacad187d4" x="410" y="182" width="130" height="12" style="bold">
+			<text><![CDATA[Job Class Type:]]></text>
+		</element>
+		<element kind="textField" uuid="e0917f75-af9b-4cf4-a3d8-5df1a3f39f7d" x="542" y="182" width="150" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getJobClassType()]]></expression>
+		</element>
+		<element kind="staticText" uuid="74d801a4-afad-444a-bc3a-5142b65521c3" x="410" y="194" width="130" height="12" style="bold">
+			<text><![CDATA[Date Report Finalized:]]></text>
+		</element>
+		<element kind="textField" uuid="f23479a0-50d0-493b-8e81-0b3b57d882a8" x="542" y="194" width="150" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getDateFinalized()]]></expression>
+		</element>
+		<element kind="component" uuid="8e9f0123-4567-489a-bcde-f0123456789a" x="0" y="210" width="802" height="20">
+			<component kind="list" printOrder="Horizontal">
+				<datasetRun uuid="9a8b7c6d-5e4f-4321-bd0f-e9a8b7c6d5e4" subDataset="ColumnPairsDS">
+					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)((java.util.List)$P{MATRIX_DATA_LIST}).get(0))]]></dataSourceExpression>
+				</datasetRun>
+				<contents height="20" width="133">
+					<element kind="textField" uuid="a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6" mode="Opaque" x="0" y="0" width="133" height="20" backcolor="#D0D0D0" hTextAlign="Center" vTextAlign="Middle" style="bold">
+						<expression><![CDATA[$F{header}]]></expression>
+					</element>
+				</contents>
+			</component>
+		</element>
+	</title>
+	<summary height="265" splitType="Stretch">
+		<element kind="component" uuid="b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7" positionType="Float" x="0" y="0" width="802" height="21">
+			<component kind="list" printOrder="Vertical">
+				<datasetRun uuid="7a2c4d6e-8f0a-4b2c-9d1e-f3a5b7c9d0e1" subDataset="MatrixRowsDS">
+					<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{MATRIX_DATA_LIST})]]></dataSourceExpression>
+				</datasetRun>
+				<contents height="21" width="802">
+					<element kind="component" uuid="d4e5f6a7-b8c9-40d1-e2f3-a4b5c6d7e8f9" x="0" y="0" width="802" height="20">
+						<component kind="list" printOrder="Horizontal">
+							<datasetRun uuid="d4e5f6a7-b8c9-40d1-e2f3-a4b5c6d7e8f9" subDataset="ColumnPairsDS">
+								<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)$F{_THIS})]]></dataSourceExpression>
+							</datasetRun>
+							<contents height="20" width="133">
+								<element kind="textField" uuid="e5f6a7b8-c9d0-41e2-f3a4-b5c6d7e8f9a0" mode="Transparent" x="0" y="0" width="133" height="20" hTextAlign="Center" vTextAlign="Middle">
+									<expression><![CDATA[$F{value}]]></expression>
+								</element>
+							</contents>
+						</component>
+					</element>
+				</contents>
+			</component>
+		</element>
+		<element kind="frame" uuid="9f8e7d6c-5b4a-3f2e-1d0c-9b8a7f6e5d4c" positionType="Float" x="0" y="23" width="802" height="25">
+			<element kind="line" uuid="d26866c5-1312-4bce-97b9-117082e82d18" positionType="Float" x="0" y="0" width="802" height="1"/>
+			<element kind="component" uuid="f5e6d7c8-b9a0-41e2-f3a4-b5c6d7e8f9a0" positionType="Float" x="0" y="2" width="802" height="20">
+				<component kind="list" printOrder="Horizontal">
+					<datasetRun uuid="e9a8b7c6-d5e4-4321-bd0f-7a2c4d6e8f0a" subDataset="ColumnPairsDS">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)$P{GRAND_TOTALS_LIST})]]></dataSourceExpression>
+					</datasetRun>
+					<contents height="20" width="133">
+						<element kind="textField" uuid="fafbfcfd-fefe-4747-8a8a-9b9b9c9c9d9d" mode="Opaque" x="0" y="0" width="133" height="20" backcolor="#E0E0E0" hTextAlign="Center" style="bold">
+							<expression><![CDATA[$V{REPORT_COUNT} <= 2 ? $F{value} : $F{value}]]></expression>
+						</element>
+					</contents>
+				</component>
+			</element>
+			<element kind="line" uuid="d26866c5-1312-4bce-97b9-117082e82d19" positionType="Float" x="0" y="24" width="802" height="1"/>
+		</element>
+		<element kind="staticText" uuid="a64372b7-7d69-4290-9aa4-2ea4cfc20339" positionType="Float" x="0" y="55" width="802" height="16" style="black">
+			<text><![CDATA[REPORT DUE ON THE 20th OF THE MONTH]]></text>
+		</element>
+		<element kind="textField" uuid="5125ff0c-195b-47f0-9869-f0b0b9e0e23e" positionType="Float" x="0" y="75" width="802" height="12" style="centerNormal">
+			<expression><![CDATA["Be sure to include the EDI Reference Number " + $P{paymentCoupon}.getEdiReference() + " in the Memo portion of check(s)."]]></expression>
+		</element>
+		<element kind="staticText" uuid="e56da1c8-9a72-4442-95a3-bcf05828b8b4" positionType="Float" x="0" y="95" width="55" height="14" style="paymentHeader">
+			<text><![CDATA[Payment]]></text>
+		</element>
+		<element kind="staticText" uuid="b7bcab5a-4439-4bbf-984b-d7db60e3e7fb" positionType="Float" x="55" y="95" width="70" height="14" style="paymentHeader">
+			<text><![CDATA[Date]]></text>
+		</element>
+		<element kind="staticText" uuid="c0de1226-e485-4818-9617-9c17498361fc" positionType="Float" x="125" y="95" width="90" height="14" style="paymentHeader">
+			<text><![CDATA[Amount Due]]></text>
+		</element>
+		<element kind="staticText" uuid="429af3ac-2f1e-4ff8-845f-6c18b9abb58a" positionType="Float" x="215" y="95" width="165" height="14" style="paymentHeader">
+			<text><![CDATA[Payable To]]></text>
+		</element>
+		<element kind="staticText" uuid="cb4c9a01-1e6c-4c61-b305-503be302a71c" positionType="Float" x="380" y="95" width="220" height="14" style="paymentHeader">
+			<text><![CDATA[Instructions]]></text>
+		</element>
+		<element kind="staticText" uuid="70776b68-3299-4c22-9a49-102f242b35ff" positionType="Float" x="600" y="95" width="202" height="14" style="paymentHeader">
+			<text><![CDATA[Mail To]]></text>
+		</element>
+		<element kind="textField" uuid="e6766c9d-d8cf-42fb-8a6e-74a199ff5beb" positionType="Float" x="0" y="109" width="55" height="50">
+			<expression><![CDATA[$P{paymentCoupon}.getPaymentType()]]></expression>
+		</element>
+		<element kind="textField" uuid="d01094dc-4e8a-4efb-a5ff-dbc2fa00349f" positionType="Float" x="73" y="109" width="70" height="14">
+			<expression><![CDATA[$P{paymentCoupon}.getPaymentDate()]]></expression>
+		</element>
+		<element kind="textField" uuid="d3157878-0fad-4355-8526-2ea3ac1ae6d6" positionType="Float" x="125" y="109" width="90" height="14">
+			<expression><![CDATA[$P{paymentCoupon}.getPaymentAmount()]]></expression>
+		</element>
+		<element kind="staticText" uuid="95343d7d-e372-4aa0-90eb-b03b0436af1c" positionType="Float" x="92" y="123" width="40" height="12">
+			<text><![CDATA[Credit:]]></text>
+		</element>
+		<element kind="textField" uuid="c472e7ba-86d1-41a9-8838-b5315617ed72" positionType="Float" x="125" y="123" width="90" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getCreditAmount()]]></expression>
+		</element>
+		<element kind="textField" uuid="e2c9f52b-0398-49a9-9cbd-6c734d18a895" positionType="Float" x="65" y="135" width="55" height="12" style="bold">
+			<expression><![CDATA[$P{paymentCoupon}.getPaymentType() + "Amount:"]]></expression>
+		</element>
+		<element kind="textField" uuid="9f5db901-a3be-4a87-866d-0757ff5e11e1" positionType="Float" x="124" y="135" width="85" height="12" style="bold">
+			<expression><![CDATA[$P{paymentCoupon}.getBalanceAmount()]]></expression>
+		</element>
+		<element kind="textField" uuid="e11d7ee9-4c79-4d7f-af76-cdff4570604a" positionType="Float" x="215" y="109" width="165" height="50" textAdjust="StretchHeight">
+			<expression><![CDATA[$P{paymentCoupon}.getPayableTo()]]></expression>
+		</element>
+		<element kind="staticText" uuid="c4e51161-daf5-42b4-96f0-1ad578fd73d9" positionType="Float" x="380" y="109" width="220" height="50">
+			<text><![CDATA[If not remitting payment via ACH, mail check and coupon copy to:]]></text>
+		</element>
+		<element kind="textField" uuid="48ce87b1-53db-4dd7-a4fd-0dc4f59e57e5" positionType="Float" x="600" y="109" width="202" height="50" textAdjust="StretchHeight">
+			<expression><![CDATA[$P{paymentCoupon}.getMailTo()]]></expression>
+		</element>
+		<element kind="staticText" uuid="4523a265-54bf-4ff8-9ad3-b5821dd158e6" positionType="Float" x="0" y="168" width="82" height="12" style="bold">
+			<text><![CDATA[Employer Notes:]]></text>
+		</element>
+		<element kind="textField" uuid="21c12981-f5fb-4a28-b4c0-721aeb023dd0" positionType="Float" x="84" y="168" width="500" height="12">
+			<expression><![CDATA[$P{paymentCoupon}.getEmployerNotes()]]></expression>
+		</element>
+		<element kind="staticText" uuid="1bbad145-ab1b-43e2-9fc8-96bfab8e95cd" positionType="Float" x="0" y="185" width="802" height="35" fontName="Arial" fontSize="6.0">
+			<text><![CDATA[In submitting this report, the undersigned certifies that the information contained in this report is correct and complete, that all compensated hours earned by all employed Sheet Metal Workers during the entire covered period are herein reported, and that the undersigned is bound by, and all payments reported herein are made under and pursuant to the appropriate written agreements applicable to the Trust Funds as required by Section 302 (c) (5) (B) of the Labor Management Relations Act and that the depository bank is authorized by the undersigned to transfer the moneys herewith to the appropriate Funds in accordance with instructions issued by the appropriate Boards of Trustees.]]></text>
+		</element>
+		<element kind="staticText" uuid="df076cfe-80f4-430a-9179-4dfdd9684513" positionType="Float" x="0" y="235" width="65" height="14" fontSize="10.0" style="bold">
+			<text><![CDATA[Signature]]></text>
+		</element>
+		<element kind="line" uuid="3617d773-bc00-46a1-abcd-f7f9c7795417" positionType="Float" x="68" y="247" width="200" height="1"/>
+		<element kind="rectangle" uuid="a64f5c2b-a09d-4ee9-a558-f290ee844d64" positionType="Float" x="290" y="237" width="10" height="10"/>
+		<element kind="staticText" uuid="5ed214b5-fa96-4232-8d73-46e7f0a9b9e0" positionType="Float" x="304" y="235" width="105" height="12">
+			<text><![CDATA[1st Report in Area]]></text>
+		</element>
+		<element kind="rectangle" uuid="8ced4283-0b04-4bf1-8bc4-60e7fa86288b" positionType="Float" x="415" y="237" width="10" height="10"/>
+		<element kind="staticText" uuid="07ed74bf-8dfe-4666-bd1d-6c00e971c621" positionType="Float" x="429" y="235" width="105" height="12">
+			<text><![CDATA[Last Report in Area]]></text>
+		</element>
+		<element kind="rectangle" uuid="35f991e9-57af-45fa-b57b-52bc54af9aa7" positionType="Float" x="540" y="237" width="10" height="10"/>
+		<element kind="staticText" uuid="73b8c986-c74f-474e-8dc7-4c9032dd13eb" positionType="Float" x="554" y="235" width="120" height="12">
+			<text><![CDATA[Supplemental Report]]></text>
+		</element>
+	</summary>
+</jasperReport>

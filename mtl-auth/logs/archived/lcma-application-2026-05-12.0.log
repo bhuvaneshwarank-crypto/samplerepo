@@ -1,0 +1,391 @@
+2026-01-30 13:12:56.653 [main] INFO  o.e.l.LcmaBackendApiApplicationTests - Starting LcmaBackendApiApplicationTests using Java 21.0.9 with PID 13604 (started by hoffensoft in /Users/hoffensoft/Desktop/Demo-Microservice/LCMA-BACKEND-API)
+2026-01-30 13:12:56.670 [main] DEBUG o.e.l.LcmaBackendApiApplicationTests - Running with Spring Boot v3.2.3, Spring v6.1.4
+2026-01-30 13:12:56.672 [main] INFO  o.e.l.LcmaBackendApiApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-01-30 13:12:59.294 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-30 13:12:59.703 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 396 ms. Found 4 JPA repository interfaces.
+2026-01-30 13:13:00.311 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=12885ed7-7cf6-3570-bc90-8aba49dfc3f9
+2026-01-30 13:13:01.099 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-01-30 13:13:01.106 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-01-30 13:13:01.690 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-30 13:13:01.887 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-01-30 13:13:01.941 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-01-30 13:13:02.195 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-30 13:13:02.240 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-30 13:13:02.825 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@523e019c
+2026-01-30 13:13:02.827 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-30 13:13:02.953 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-30 13:13:04.592 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-30 13:13:04.955 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-30 13:13:08.744 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-30 13:13:12.212 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-01-30 13:13:12.404 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@346ea2ed, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2dda91b3, org.springframework.security.web.context.SecurityContextHolderFilter@346b793b, org.springframework.security.web.header.HeaderWriterFilter@38f20b58, org.springframework.web.filter.CorsFilter@37c55315, org.springframework.security.web.authentication.logout.LogoutFilter@3feec3b0, org.example.lcma.security.JwtAuthenticationFilter@547ef1c6, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@315f5ffb, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@3e15330c, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@1c6d908b, org.springframework.security.web.session.SessionManagementFilter@16c30e11, org.springframework.security.web.access.ExceptionTranslationFilter@791d785c, org.springframework.security.web.access.intercept.AuthorizationFilter@3b22cae9]
+2026-01-30 13:13:12.974 [main] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-01-30 13:13:13.958 [main] INFO  o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestTemplate.
+2026-01-30 13:13:14.144 [main] WARN  o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-01-30 13:13:14.434 [main] INFO  o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-01-30 13:13:14.493 [main] INFO  c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+2026-01-30 13:13:14.500 [main] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Disable delta property : false
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Application is null : false
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Application version is -1: true
+2026-01-30 13:13:14.517 [main] INFO  c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+2026-01-30 13:13:15.255 [main] INFO  c.netflix.discovery.DiscoveryClient - The response status is 200
+2026-01-30 13:13:15.260 [main] INFO  c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+2026-01-30 13:13:15.265 [main] INFO  c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-01-30 13:13:15.270 [main] INFO  c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1769758995268 with initial instances count: 9
+2026-01-30 13:13:15.288 [main] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Registering application LCMA-BACKEND-API with eureka with status UP
+2026-01-30 13:13:15.289 [main] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1769758995289, current=UP, previous=STARTING]
+2026-01-30 13:13:15.292 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081: registering service...
+2026-01-30 13:13:15.350 [main] INFO  o.e.l.LcmaBackendApiApplicationTests - Started LcmaBackendApiApplicationTests in 19.703 seconds (process running for 25.414)
+2026-01-30 13:13:15.387 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - registration status: 204
+2026-01-30 13:13:15.841 [main] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id 
+    from
+        roles r1_0 
+    where
+        r1_0.name=? 
+    fetch
+        first ? rows only
+2026-01-30 13:13:15.881 [main] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id 
+    from
+        roles r1_0 
+    where
+        r1_0.name=? 
+    fetch
+        first ? rows only
+2026-01-30 13:13:16.009 [SpringApplicationShutdownHook] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Unregistering application LCMA-BACKEND-API with eureka with status DOWN
+2026-01-30 13:13:16.010 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1769758996010, current=DOWN, previous=UP]
+2026-01-30 13:13:16.010 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081: registering service...
+2026-01-30 13:13:16.024 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - registration status: 204
+2026-01-30 13:13:16.040 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-30 13:13:16.043 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-30 13:13:16.048 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-30 13:13:16.049 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Shutting down DiscoveryClient ...
+2026-01-30 13:13:19.050 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Unregistering ...
+2026-01-30 13:13:19.067 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - deregister  status: 200
+2026-01-30 13:13:19.068 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Completed shut down of DiscoveryClient
+2026-01-30 13:14:41.063 [main] INFO  o.e.lcma.LcmaBackendApiApplication - Starting LcmaBackendApiApplication using Java 21.0.9 with PID 13842 (/Users/hoffensoft/Desktop/Demo-Microservice/LCMA-BACKEND-API/target/classes started by hoffensoft in /Users/hoffensoft/Desktop/Demo-Microservice/LCMA-BACKEND-API)
+2026-01-30 13:14:41.066 [main] DEBUG o.e.lcma.LcmaBackendApiApplication - Running with Spring Boot v3.2.3, Spring v6.1.4
+2026-01-30 13:14:41.067 [main] INFO  o.e.lcma.LcmaBackendApiApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-30 13:14:43.102 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-30 13:14:43.303 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 194 ms. Found 4 JPA repository interfaces.
+2026-01-30 13:14:43.660 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=de09cf6c-b7d6-3ceb-ac3c-5d6605c936bc
+2026-01-30 13:14:44.102 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-01-30 13:14:44.107 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-01-30 13:14:44.499 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-01-30 13:14:44.522 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-30 13:14:44.523 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-01-30 13:14:44.614 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-30 13:14:44.614 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3451 ms
+2026-01-30 13:14:45.149 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-30 13:14:45.218 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-01-30 13:14:45.269 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-01-30 13:14:45.532 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-30 13:14:45.569 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-30 13:14:45.751 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7efba9b9
+2026-01-30 13:14:45.753 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-30 13:14:45.787 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-30 13:14:47.093 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-30 13:14:47.202 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-30 13:14:47.686 [main] DEBUG o.e.l.s.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-01-30 13:14:48.142 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-30 13:14:49.355 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-01-30 13:14:49.481 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@11501f90, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@5afb0a4f, org.springframework.security.web.context.SecurityContextHolderFilter@160a8986, org.springframework.security.web.header.HeaderWriterFilter@2381a837, org.springframework.web.filter.CorsFilter@1c8bf01d, org.springframework.security.web.authentication.logout.LogoutFilter@47bc4445, org.example.lcma.security.JwtAuthenticationFilter@647bd553, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@36aacc46, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@43f81c74, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@18cdacd, org.springframework.security.web.session.SessionManagementFilter@57e351a, org.springframework.security.web.access.ExceptionTranslationFilter@38dde7ec, org.springframework.security.web.access.intercept.AuthorizationFilter@da51aa8]
+2026-01-30 13:14:49.831 [main] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-01-30 13:14:50.705 [main] INFO  o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestTemplate.
+2026-01-30 13:14:50.845 [main] WARN  o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-01-30 13:14:50.967 [main] INFO  o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-01-30 13:14:51.004 [main] INFO  c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+2026-01-30 13:14:51.012 [main] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-01-30 13:14:51.033 [main] INFO  c.netflix.discovery.DiscoveryClient - Disable delta property : false
+2026-01-30 13:14:51.034 [main] INFO  c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+2026-01-30 13:14:51.034 [main] INFO  c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+2026-01-30 13:14:51.034 [main] INFO  c.netflix.discovery.DiscoveryClient - Application is null : false
+2026-01-30 13:14:51.034 [main] INFO  c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+2026-01-30 13:14:51.034 [main] INFO  c.netflix.discovery.DiscoveryClient - Application version is -1: true
+2026-01-30 13:14:51.034 [main] INFO  c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+2026-01-30 13:14:51.510 [main] INFO  c.netflix.discovery.DiscoveryClient - The response status is 200
+2026-01-30 13:14:51.513 [main] INFO  c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+2026-01-30 13:14:51.517 [main] INFO  c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-01-30 13:14:51.532 [main] INFO  c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1769759091530 with initial instances count: 9
+2026-01-30 13:14:51.574 [main] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Registering application LCMA-BACKEND-API with eureka with status UP
+2026-01-30 13:14:51.578 [main] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1769759091578, current=UP, previous=STARTING]
+2026-01-30 13:14:51.582 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081: registering service...
+2026-01-30 13:14:51.648 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path ''
+2026-01-30 13:14:51.650 [main] INFO  o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8081
+2026-01-30 13:14:51.678 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - registration status: 204
+2026-01-30 13:14:51.733 [main] INFO  o.e.lcma.LcmaBackendApiApplication - Started LcmaBackendApiApplication in 11.641 seconds (process running for 12.315)
+2026-01-30 13:14:51.989 [main] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id 
+    from
+        roles r1_0 
+    where
+        r1_0.name=? 
+    fetch
+        first ? rows only
+2026-01-30 13:14:52.012 [main] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id 
+    from
+        roles r1_0 
+    where
+        r1_0.name=? 
+    fetch
+        first ? rows only
+2026-01-30 13:15:14.613 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-30 13:15:14.614 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-01-30 13:15:14.619 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
+2026-01-30 13:15:15.069 [http-nio-8081-exec-1] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 357 ms
+2026-01-30 13:19:51.046 [AsyncResolver-bootstrap-executor-%d] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-01-30 13:20:15.694 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Retrograde clock change detected (housekeeper delta=29s799ms), soft-evicting connections from pool.
+2026-01-30 13:24:50.847 [AsyncResolver-bootstrap-executor-%d] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-01-30 13:25:42.380 [http-nio-8081-exec-4] INFO  o.e.lcma.controller.AuthController - Login attempt for username: roy
+2026-01-30 13:25:42.594 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.account_non_expired,
+        u1_0.account_non_locked,
+        u1_0.created_at,
+        u1_0.credentials_non_expired,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.reset_token,
+        u1_0.reset_token_expiry,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-01-30 13:25:42.648 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-01-30 13:25:42.829 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.account_non_expired,
+        u1_0.account_non_locked,
+        u1_0.created_at,
+        u1_0.credentials_non_expired,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.reset_token,
+        u1_0.reset_token_expiry,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-01-30 13:25:42.842 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    select
+        rt1_0.id,
+        rt1_0.expiry_date,
+        rt1_0.token,
+        rt1_0.user_id 
+    from
+        refresh_token rt1_0 
+    where
+        rt1_0.user_id=?
+2026-01-30 13:25:42.900 [http-nio-8081-exec-4] DEBUG org.hibernate.SQL - 
+    update
+        refresh_token 
+    set
+        expiry_date=?,
+        token=?,
+        user_id=? 
+    where
+        id=?
+2026-01-30 13:25:42.924 [http-nio-8081-exec-4] INFO  o.e.lcma.controller.AuthController - Successful login for user: roy
+2026-01-30 13:26:27.982 [SpringApplicationShutdownHook] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Unregistering application LCMA-BACKEND-API with eureka with status DOWN
+2026-01-30 13:26:27.985 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1769759787985, current=DOWN, previous=UP]
+2026-01-30 13:26:27.986 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081: registering service...
+2026-01-30 13:26:28.000 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - registration status: 204
+2026-01-30 13:26:28.055 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-30 13:26:28.060 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-30 13:26:28.064 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-30 13:26:28.065 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Shutting down DiscoveryClient ...
+2026-01-30 13:26:31.070 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Unregistering ...
+2026-01-30 13:26:31.079 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - deregister  status: 200
+2026-01-30 13:26:31.080 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Completed shut down of DiscoveryClient
+2026-01-30 13:32:54.425 [main] INFO  o.e.lcma.LcmaBackendApiApplication - Starting LcmaBackendApiApplication using Java 21.0.9 with PID 14646 (/Users/hoffensoft/Desktop/Demo-Microservice/LCMA-BACKEND-API/target/classes started by hoffensoft in /Users/hoffensoft/Desktop/Demo-Microservice/LCMA-BACKEND-API)
+2026-01-30 13:32:54.428 [main] DEBUG o.e.lcma.LcmaBackendApiApplication - Running with Spring Boot v3.2.3, Spring v6.1.4
+2026-01-30 13:32:54.441 [main] INFO  o.e.lcma.LcmaBackendApiApplication - No active profile set, falling back to 1 default profile: "default"
+2026-01-30 13:32:58.365 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-30 13:32:58.865 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 487 ms. Found 4 JPA repository interfaces.
+2026-01-30 13:32:59.287 [main] INFO  o.s.cloud.context.scope.GenericScope - BeanFactory id=de09cf6c-b7d6-3ceb-ac3c-5d6605c936bc
+2026-01-30 13:33:00.188 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-01-30 13:33:00.197 [main] WARN  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker - Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-01-30 13:33:00.661 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8081 (http)
+2026-01-30 13:33:00.687 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-01-30 13:33:00.687 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-01-30 13:33:00.838 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-01-30 13:33:00.838 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 6124 ms
+2026-01-30 13:33:01.619 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-30 13:33:01.719 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-01-30 13:33:01.766 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-01-30 13:33:02.179 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-30 13:33:02.225 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-01-30 13:33:02.647 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@31b7112d
+2026-01-30 13:33:02.648 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-01-30 13:33:02.722 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-30 13:33:04.290 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-01-30 13:33:04.533 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-30 13:33:05.318 [main] DEBUG o.e.l.s.JwtAuthenticationFilter - Filter 'jwtAuthenticationFilter' configured for use
+2026-01-30 13:33:05.894 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-30 13:33:07.580 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 2 endpoint(s) beneath base path '/actuator'
+2026-01-30 13:33:07.725 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@178be8fc, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@7f0952cf, org.springframework.security.web.context.SecurityContextHolderFilter@1bb1c6dd, org.springframework.security.web.header.HeaderWriterFilter@13653a0b, org.springframework.web.filter.CorsFilter@70fe15d, org.springframework.security.web.authentication.logout.LogoutFilter@129a20d8, org.example.lcma.security.JwtAuthenticationFilter@54602d5a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@4f8eb97c, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@67d90687, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7efcdcde, org.springframework.security.web.session.SessionManagementFilter@629bee3b, org.springframework.security.web.access.ExceptionTranslationFilter@2f24e1f3, org.springframework.security.web.access.intercept.AuthorizationFilter@1a5e19fe]
+2026-01-30 13:33:08.064 [main] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2026-01-30 13:33:08.904 [main] INFO  o.s.c.n.e.c.DiscoveryClientOptionalArgsConfiguration - Eureka HTTP Client uses RestTemplate.
+2026-01-30 13:33:09.052 [main] WARN  o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger - Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-01-30 13:33:09.455 [main] INFO  o.s.c.n.eureka.InstanceInfoFactory - Setting initial instance status as: STARTING
+2026-01-30 13:33:09.535 [main] INFO  c.netflix.discovery.DiscoveryClient - Initializing Eureka in region us-east-1
+2026-01-30 13:33:09.543 [main] INFO  c.n.d.s.r.aws.ConfigClusterResolver - Resolving eureka endpoints via configuration
+2026-01-30 13:33:09.559 [main] INFO  c.netflix.discovery.DiscoveryClient - Disable delta property : false
+2026-01-30 13:33:09.559 [main] INFO  c.netflix.discovery.DiscoveryClient - Single vip registry refresh property : null
+2026-01-30 13:33:09.559 [main] INFO  c.netflix.discovery.DiscoveryClient - Force full registry fetch : false
+2026-01-30 13:33:09.559 [main] INFO  c.netflix.discovery.DiscoveryClient - Application is null : false
+2026-01-30 13:33:09.559 [main] INFO  c.netflix.discovery.DiscoveryClient - Registered Applications size is zero : true
+2026-01-30 13:33:09.560 [main] INFO  c.netflix.discovery.DiscoveryClient - Application version is -1: true
+2026-01-30 13:33:09.560 [main] INFO  c.netflix.discovery.DiscoveryClient - Getting all instance registry info from the eureka server
+2026-01-30 13:33:10.168 [main] INFO  c.netflix.discovery.DiscoveryClient - The response status is 200
+2026-01-30 13:33:10.174 [main] INFO  c.netflix.discovery.DiscoveryClient - Starting heartbeat executor: renew interval is: 30
+2026-01-30 13:33:10.177 [main] INFO  c.n.discovery.InstanceInfoReplicator - InstanceInfoReplicator onDemand update allowed rate per min is 4
+2026-01-30 13:33:10.181 [main] INFO  c.netflix.discovery.DiscoveryClient - Discovery Client initialized at timestamp 1769760190180 with initial instances count: 9
+2026-01-30 13:33:10.195 [main] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Registering application LCMA-BACKEND-API with eureka with status UP
+2026-01-30 13:33:10.197 [main] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1769760190197, current=UP, previous=STARTING]
+2026-01-30 13:33:10.202 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081: registering service...
+2026-01-30 13:33:10.231 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8081 (http) with context path ''
+2026-01-30 13:33:10.232 [main] INFO  o.s.c.n.e.s.EurekaAutoServiceRegistration - Updating port to 8081
+2026-01-30 13:33:10.273 [main] INFO  o.e.lcma.LcmaBackendApiApplication - Started LcmaBackendApiApplication in 19.341 seconds (process running for 22.776)
+2026-01-30 13:33:10.277 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - registration status: 204
+2026-01-30 13:33:11.364 [main] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id 
+    from
+        roles r1_0 
+    where
+        r1_0.name=? 
+    fetch
+        first ? rows only
+2026-01-30 13:33:11.475 [main] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.id 
+    from
+        roles r1_0 
+    where
+        r1_0.name=? 
+    fetch
+        first ? rows only
+2026-01-30 13:34:17.697 [http-nio-8081-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-30 13:34:17.699 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-01-30 13:34:17.707 [http-nio-8081-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 7 ms
+2026-01-30 13:34:18.156 [http-nio-8081-exec-1] INFO  o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 319 ms
+2026-01-30 13:34:46.895 [http-nio-8081-exec-3] INFO  o.e.lcma.controller.AuthController - Login attempt for username: roy
+2026-01-30 13:34:47.106 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.account_non_expired,
+        u1_0.account_non_locked,
+        u1_0.created_at,
+        u1_0.credentials_non_expired,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.reset_token,
+        u1_0.reset_token_expiry,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-01-30 13:34:47.309 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        r1_0.user_id,
+        r1_1.id,
+        r1_1.description,
+        r1_1.name 
+    from
+        user_roles r1_0 
+    join
+        roles r1_1 
+            on r1_1.id=r1_0.role_id 
+    where
+        r1_0.user_id=?
+2026-01-30 13:34:47.517 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        u1_0.id,
+        u1_0.account_non_expired,
+        u1_0.account_non_locked,
+        u1_0.created_at,
+        u1_0.credentials_non_expired,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.first_name,
+        u1_0.last_name,
+        u1_0.password,
+        u1_0.reset_token,
+        u1_0.reset_token_expiry,
+        u1_0.updated_at,
+        u1_0.username 
+    from
+        users u1_0 
+    where
+        u1_0.username=?
+2026-01-30 13:34:47.546 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    select
+        rt1_0.id,
+        rt1_0.expiry_date,
+        rt1_0.token,
+        rt1_0.user_id 
+    from
+        refresh_token rt1_0 
+    where
+        rt1_0.user_id=?
+2026-01-30 13:34:47.624 [http-nio-8081-exec-3] DEBUG org.hibernate.SQL - 
+    update
+        refresh_token 
+    set
+        expiry_date=?,
+        token=?,
+        user_id=? 
+    where
+        id=?
+2026-01-30 13:34:47.678 [http-nio-8081-exec-3] INFO  o.e.lcma.controller.AuthController - Successful login for user: roy
+2026-01-30 13:37:14.094 [SpringApplicationShutdownHook] INFO  o.s.c.n.e.s.EurekaServiceRegistry - Unregistering application LCMA-BACKEND-API with eureka with status DOWN
+2026-01-30 13:37:14.099 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Saw local status change event StatusChangeEvent [timestamp=1769760434099, current=DOWN, previous=UP]
+2026-01-30 13:37:14.099 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081: registering service...
+2026-01-30 13:37:14.113 [DiscoveryClient-InstanceInfoReplicator-%d] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - registration status: 204
+2026-01-30 13:37:14.163 [SpringApplicationShutdownHook] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-30 13:37:14.167 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-01-30 13:37:14.176 [SpringApplicationShutdownHook] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-01-30 13:37:14.180 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Shutting down DiscoveryClient ...
+2026-01-30 13:37:17.187 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Unregistering ...
+2026-01-30 13:37:17.234 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - DiscoveryClient_LCMA-BACKEND-API/192.168.6.8:LCMA-BACKEND-API:8081 - deregister  status: 200
+2026-01-30 13:37:17.235 [SpringApplicationShutdownHook] INFO  c.netflix.discovery.DiscoveryClient - Completed shut down of DiscoveryClient

@@ -1,0 +1,337 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="Employee_Report" language="java" columnCount="1" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="15" bottomMargin="15" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
+	<property name="net.sf.jasperreports.export.xml.start.page.index" value="0"/>
+	<style name="default" default="true" fontName="Arial" fontSize="8.0"/>
+	<style name="bold" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="headerTitle" fontName="Arial" fontSize="11.0" bold="true"/>
+	<style name="sectionHeader" fontName="Arial" fontSize="9.0" bold="true"/>
+	<style name="tableHeader" mode="Opaque" backcolor="#D0D0D0" hTextAlign="Center" vTextAlign="Middle" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="grandTotal" mode="Opaque" backcolor="#E0E0E0" vTextAlign="Middle" fontName="Arial" fontSize="8.0" bold="true"/>
+	<style name="cellNormal" hTextAlign="Center" vTextAlign="Middle" fontName="Arial" fontSize="8.0"/>
+	<style name="cellLeft" hTextAlign="Left" vTextAlign="Middle" fontName="Arial" fontSize="8.0"/>
+	<dataset name="MatrixRowsDS" uuid="f1e2d3c4-b5a6-7f8e-9d0c-1b2a3f4e5d6c">
+		<field name="_THIS" class="java.util.List"/>
+	</dataset>
+	<dataset name="ColumnPairsDS" uuid="e1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d">
+		<field name="header" class="java.lang.String"/>
+		<field name="value" class="java.lang.String"/>
+	</dataset>
+	<dataset name="MemberList" uuid="a7b6c5d4-e3f2-4a1b-9c0d-8e7f6a5b4c3d">
+		<field name="no" class="java.lang.String"/>
+		<field name="ssn" class="java.lang.String"/>
+		<field name="lastName" class="java.lang.String"/>
+		<field name="firstName" class="java.lang.String"/>
+		<field name="mi" class="java.lang.String"/>
+		<field name="hourClass" class="java.lang.String"/>
+		<field name="jobClass" class="java.lang.String"/>
+		<field name="hours" class="java.lang.String"/>
+		<field name="otHours" class="java.lang.String"/>
+		<field name="dtHours" class="java.lang.String"/>
+		<field name="amount" class="java.lang.String"/>
+		<variable name="SUB_TOTAL_HOURS" calculation="Sum" class="java.lang.Double">
+			<expression><![CDATA[$F{hours} != null && !$F{hours}.trim().isEmpty() ? Double.parseDouble($F{hours}) : 0.0]]></expression>
+		</variable>
+		<variable name="SUB_TOTAL_OT" calculation="Sum" class="java.lang.Double">
+			<expression><![CDATA[$F{otHours} != null && !$F{otHours}.trim().isEmpty() ? Double.parseDouble($F{otHours}) : 0.0]]></expression>
+		</variable>
+		<variable name="SUB_TOTAL_DT" calculation="Sum" class="java.lang.Double">
+			<expression><![CDATA[$F{dtHours} != null && !$F{dtHours}.trim().isEmpty() ? Double.parseDouble($F{dtHours}) : 0.0]]></expression>
+		</variable>
+		<variable name="SUB_TOTAL_AMOUNT" calculation="Sum" class="java.lang.Double">
+			<expression><![CDATA[$F{amount} != null && !$F{amount}.trim().isEmpty() ? Double.parseDouble($F{amount}.replace("$","").replace(",","")) : 0.0]]></expression>
+		</variable>
+	</dataset>
+	<parameter name="logoPath" class="java.lang.String"/>
+	<parameter name="MATRIX_DATA_LIST" class="java.util.List"/>
+	<parameter name="MEMBER_DATA_LIST" class="java.util.List"/>
+	<parameter name="GRAND_TOTALS_LIST" class="java.util.List"/>
+	<parameter name="employerID" class="java.lang.String">
+		<defaultValueExpression><![CDATA["100003"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="contractorName" class="java.lang.String">
+		<defaultValueExpression><![CDATA["ABC Sheet Metal Inc."]]></defaultValueExpression>
+	</parameter>
+	<parameter name="address" class="java.lang.String">
+		<defaultValueExpression><![CDATA["123 Main Street"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cityStateZip" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Roanoke, VA 24034"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="phone" class="java.lang.String">
+		<defaultValueExpression><![CDATA["777-777-7777 Ext:"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="federalID" class="java.lang.String">
+		<defaultValueExpression><![CDATA[""]]></defaultValueExpression>
+	</parameter>
+	<parameter name="reportPeriod" class="java.lang.String">
+		<defaultValueExpression><![CDATA["02/01/2026"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="ediReference" class="java.lang.String">
+		<defaultValueExpression><![CDATA["0001-7734-0607-8356"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="agreement" class="java.lang.String">
+		<defaultValueExpression><![CDATA["SMACNA (STANDARD - STD) - Current Rates SMACNA"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="reportType" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Regular"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="jobClassType" class="java.lang.String">
+		<defaultValueExpression><![CDATA["All"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="dateFinalized" class="java.lang.String">
+		<defaultValueExpression><![CDATA["03/13/2026"]]></defaultValueExpression>
+	</parameter>
+	<variable name="MAIN_TOTAL_HOURS" class="java.lang.Double"/>
+	<variable name="MAIN_TOTAL_OT" class="java.lang.Double"/>
+	<variable name="MAIN_TOTAL_DT" class="java.lang.Double"/>
+	<variable name="MAIN_TOTAL_AMOUNT" class="java.lang.Double"/>
+	<title height="240" splitType="Stretch">
+		<element kind="staticText" uuid="09671745-7fc3-4eae-a0a2-8c726c4d6643" x="530" y="0" width="272" height="12" hTextAlign="Right" style="bold">
+			<text><![CDATA[Lawrence C. Musgrove Associates, Inc.]]></text>
+		</element>
+		<element kind="staticText" uuid="e7ab7b49-b256-4c1d-92d7-22aa4ad31a35" x="530" y="12" width="272" height="12" hTextAlign="Right">
+			<text><![CDATA[P.O. Box 1769]]></text>
+		</element>
+		<element kind="staticText" uuid="a40c30e0-2801-45fd-93a8-89bfdaf06a8a" x="530" y="24" width="272" height="12" hTextAlign="Right">
+			<text><![CDATA[Salem, VA 24153]]></text>
+		</element>
+		<element kind="image" uuid="ad1d88e7-fafd-46b7-8319-fcc3f0f397dd" x="0" y="0" width="160" height="24">
+			<expression><![CDATA[$P{logoPath}]]></expression>
+		</element>
+		<element kind="textField" uuid="4a811407-b19f-4b7e-8cee-24d850d109d3" x="0" y="32" width="500" height="14" style="sectionHeader">
+			<expression><![CDATA[$P{contractorName}]]></expression>
+		</element>
+		<element kind="staticText" uuid="0237e2fd-b747-4052-85c3-1fcac58c3b41" x="200" y="50" width="400" height="14" hTextAlign="Center" style="headerTitle">
+			<text><![CDATA[Sheet Metal Workers' Local #44]]></text>
+		</element>
+		<element kind="staticText" uuid="65a59573-cddf-4a2e-91d0-1fc8be09a2ab" x="200" y="64" width="400" height="14" hTextAlign="Center" style="headerTitle">
+			<text><![CDATA[SMACNA Agreement]]></text>
+		</element>
+		<element kind="staticText" uuid="3366e2a9-2451-4d53-9db3-6c5cecf48387" x="200" y="78" width="400" height="14" hTextAlign="Center" style="headerTitle">
+			<text><![CDATA[Employer Reporting Form]]></text>
+		</element>
+		<element kind="staticText" uuid="1dea64d6-3ed8-43c7-96cc-6753ea5118ea" x="0" y="105" width="90" height="12" style="bold">
+			<text><![CDATA[Employer ID:]]></text>
+		</element>
+		<element kind="textField" uuid="3a69b5b5-e173-4e2d-9868-5d22252f3628" x="95" y="105" width="150" height="12">
+			<expression><![CDATA[$P{employerID}]]></expression>
+		</element>
+		<element kind="staticText" uuid="5df8fb67-2bed-45a7-9626-e3627f0c3860" x="0" y="117" width="90" height="12" style="bold">
+			<text><![CDATA[Contractor:]]></text>
+		</element>
+		<element kind="textField" uuid="080cf800-26ef-4487-85c8-cb90c19dae7c" x="95" y="117" width="200" height="12">
+			<expression><![CDATA[$P{contractorName}]]></expression>
+		</element>
+		<element kind="staticText" uuid="5e224424-0ebf-44b6-9650-52d2670599e2" x="0" y="129" width="90" height="12" style="bold">
+			<text><![CDATA[Address:]]></text>
+		</element>
+		<element kind="textField" uuid="bc2d1878-b3c2-4a5d-84ae-f7c7d740b10d" x="95" y="129" width="200" height="12">
+			<expression><![CDATA[$P{address}]]></expression>
+		</element>
+		<element kind="textField" uuid="bdb55912-88e2-4867-911f-d09e3d80988e" x="95" y="141" width="200" height="12">
+			<expression><![CDATA[$P{cityStateZip}]]></expression>
+		</element>
+		<element kind="staticText" uuid="57d598c6-25c1-4561-b7ca-bd8c51cf26ca" x="0" y="153" width="90" height="12" style="bold">
+			<text><![CDATA[Phone:]]></text>
+		</element>
+		<element kind="textField" uuid="f2336829-4ea4-45f4-825b-aaeb4abfb1d7" x="95" y="153" width="200" height="12">
+			<expression><![CDATA[$P{phone}]]></expression>
+		</element>
+		<element kind="staticText" uuid="cf74768a-0697-453e-8f7f-28ff9aa62370" x="420" y="105" width="120" height="12" style="bold">
+			<text><![CDATA[Federal ID Number:]]></text>
+		</element>
+		<element kind="textField" uuid="9c8de9f9-651e-481c-b223-dbce48acbaa6" x="545" y="105" width="150" height="12">
+			<expression><![CDATA[$P{federalID}]]></expression>
+		</element>
+		<element kind="staticText" uuid="f4a6abee-9220-466b-b38b-8816e67b0b86" x="420" y="117" width="120" height="12" style="bold">
+			<text><![CDATA[Report Period:]]></text>
+		</element>
+		<element kind="textField" uuid="8a204ccf-9470-467f-b8d5-75c42835aed0" x="545" y="117" width="150" height="12">
+			<expression><![CDATA[$P{reportPeriod}]]></expression>
+		</element>
+		<element kind="staticText" uuid="049d14e1-5251-4ab4-81e9-e23f3fcff5f0" x="420" y="129" width="120" height="12" style="bold">
+			<text><![CDATA[EDI Reference Number:]]></text>
+		</element>
+		<element kind="textField" uuid="b9dd95fb-e76e-461f-b06e-ac0c1617e6ef" x="545" y="129" width="250" height="12">
+			<expression><![CDATA[$P{ediReference}]]></expression>
+		</element>
+		<element kind="staticText" uuid="8671bc16-e9cc-455b-9250-5cd6ec969bad" x="420" y="141" width="120" height="12" style="bold">
+			<text><![CDATA[Agreement:]]></text>
+		</element>
+		<element kind="textField" uuid="b091e7a0-9932-4fd7-91e5-86325112a9da" x="545" y="141" width="250" height="24" textAdjust="StretchHeight">
+			<expression><![CDATA[$P{agreement}]]></expression>
+		</element>
+		<element kind="staticText" uuid="796a6190-7b52-4e44-8a3b-829d06f77646" x="420" y="152" width="120" height="12" style="bold">
+			<text><![CDATA[Report Type:]]></text>
+		</element>
+		<element kind="textField" uuid="7df31aa6-f830-434f-b83f-1ea19d7660eb" x="545" y="153" width="150" height="12">
+			<expression><![CDATA[$P{reportType}]]></expression>
+		</element>
+		<element kind="staticText" uuid="74ef7e91-096f-43e5-8d66-f8a87d4de360" x="420" y="164" width="120" height="12" style="bold">
+			<text><![CDATA[Job Class Type:]]></text>
+		</element>
+		<element kind="textField" uuid="a1aaee78-497d-4bf5-99bf-a5ac5bc83d95" x="545" y="164" width="150" height="12">
+			<expression><![CDATA[$P{jobClassType}]]></expression>
+		</element>
+		<element kind="rectangle" uuid="7b2a5c4d-8e9f-4102-b3c4-d5e6f7a8b9c0" x="7" y="175" width="12" height="12" backcolor="#FFFFFF"/>
+		<element kind="staticText" uuid="1c3d5e7f-9a2b-4c4d-8e0f-1a2b3c4d5e6f" x="25" y="174" width="104" height="16" vTextAlign="Middle">
+			<text><![CDATA[1st Report in Area]]></text>
+		</element>
+		<element kind="rectangle" uuid="a2b4c6d8-e0f2-4a4b-8c0d-1e2f3a4b5c6d" x="144" y="176" width="12" height="12" backcolor="#FFFFFF"/>
+		<element kind="staticText" uuid="5e7f9a1b-3c5d-4e2f-bd0a-1b2c3d4e5f6a" x="160" y="174" width="100" height="16" vTextAlign="Middle">
+			<text><![CDATA[Last Report in Area]]></text>
+		</element>
+		<element kind="staticText" uuid="9a1b3c5d-7e9f-4a2b-bc0d-1e2f3a4b5c6d" x="305" y="173" width="112" height="16" vTextAlign="Middle">
+			<text><![CDATA[Supplemental Report]]></text>
+		</element>
+		<element kind="staticText" uuid="22383014-5a4b-46cb-89fb-c7e938587a8f" x="0" y="198" width="100" height="14" style="sectionHeader">
+			<text><![CDATA[Employees]]></text>
+		</element>
+		<element kind="staticText" uuid="883d3fcb-2d8e-4353-97a4-d8ef398852fc" x="0" y="215" width="30" height="20" style="tableHeader">
+			<text><![CDATA[No.]]></text>
+		</element>
+		<element kind="staticText" uuid="a18141db-ad18-418c-9765-590b24c1099d" x="30" y="215" width="80" height="20" style="tableHeader">
+			<text><![CDATA[SSN]]></text>
+		</element>
+		<element kind="staticText" uuid="983cccf2-dd34-46c3-967f-e7d494e65ec9" x="110" y="215" width="120" height="20" style="tableHeader">
+			<text><![CDATA[Last Name]]></text>
+		</element>
+		<element kind="staticText" uuid="8cb27898-e49e-4fab-800f-a131a5677e9a" x="230" y="215" width="110" height="20" style="tableHeader">
+			<text><![CDATA[First Name]]></text>
+		</element>
+		<element kind="staticText" uuid="951f8f31-8152-449c-8f97-c3f88f030df2" x="340" y="215" width="30" height="20" style="tableHeader">
+			<text><![CDATA[MI]]></text>
+		</element>
+		<element kind="staticText" uuid="024f8916-eee5-4eb3-992f-c4503767dfc9" x="370" y="215" width="60" height="20" style="tableHeader">
+			<text><![CDATA[Hrs Class]]></text>
+		</element>
+		<element kind="staticText" uuid="bbb83c2b-1e88-4fae-93e6-6a52799cd8e3" x="430" y="215" width="50" height="20" style="tableHeader">
+			<text><![CDATA[J/C]]></text>
+		</element>
+		<element kind="staticText" uuid="e82c5f05-b3a5-4a9e-84d8-083c8d6a8936" x="480" y="215" width="75" height="20" style="tableHeader">
+			<text><![CDATA[Hours]]></text>
+		</element>
+		<element kind="staticText" uuid="f36ac275-c8ab-4704-87b7-2f857dda88fa" x="555" y="215" width="75" height="20" style="tableHeader">
+			<text><![CDATA[OT Hours]]></text>
+		</element>
+		<element kind="staticText" uuid="b3c7a9b8-9dc8-4716-a5ec-1fb74cc01cd2" x="630" y="215" width="75" height="20" style="tableHeader">
+			<text><![CDATA[DT Hours]]></text>
+		</element>
+		<element kind="staticText" uuid="e1a30ff7-fdbd-4732-b00d-591884b2a7cb" x="705" y="215" width="97" height="20" style="tableHeader">
+			<text><![CDATA[Amount]]></text>
+		</element>
+		<element kind="rectangle" uuid="576ea5a9-2647-4506-b06d-c8a7cb8d4323" x="285" y="174" width="12" height="12" backcolor="#FFFFFF"/>
+	</title>
+	<detail>
+		<band height="120" splitType="Stretch">
+			<element kind="component" uuid="92bc4a5b-01dd-49b8-a612-e87f864bc3e8" x="0" y="0" width="802" height="20">
+				<component kind="list" printOrder="Vertical">
+					<datasetRun uuid="ca2b5c8d-6f8e-4a0b-bc11-fa2b3c4d5e6f" subDataset="MemberList">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{MEMBER_DATA_LIST})]]></dataSourceExpression>
+						<returnValue toVariable="MAIN_TOTAL_HOURS" fromVariable="SUB_TOTAL_HOURS"/>
+						<returnValue toVariable="MAIN_TOTAL_OT" fromVariable="SUB_TOTAL_OT"/>
+						<returnValue toVariable="MAIN_TOTAL_DT" fromVariable="SUB_TOTAL_DT"/>
+						<returnValue toVariable="MAIN_TOTAL_AMOUNT" fromVariable="SUB_TOTAL_AMOUNT"/>
+					</datasetRun>
+					<contents height="20" width="802">
+						<element kind="textField" uuid="ba99e45a-2e38-4d87-a9fc-df24ee8e9ebb" x="0" y="0" width="30" height="20" style="cellNormal">
+							<expression><![CDATA[$F{no}]]></expression>
+						</element>
+						<element kind="textField" uuid="2c7d4a40-688b-4af3-9643-88d8cf5e1920" x="30" y="0" width="80" height="20" style="cellNormal">
+							<expression><![CDATA[$F{ssn}]]></expression>
+						</element>
+						<element kind="textField" uuid="eb9e7b5a-4e38-4fcb-a46e-1aa314366d7c" x="110" y="0" width="120" height="20" style="cellLeft">
+							<expression><![CDATA[$F{lastName}]]></expression>
+						</element>
+						<element kind="textField" uuid="6d6fb766-360c-4ecf-8c82-6935ce26ba27" x="230" y="0" width="110" height="20" style="cellLeft">
+							<expression><![CDATA[$F{firstName}]]></expression>
+						</element>
+						<element kind="textField" uuid="19b5608b-4550-400e-9919-eb119b3eac99" x="340" y="0" width="30" height="20" style="cellNormal">
+							<expression><![CDATA[$F{mi}]]></expression>
+						</element>
+						<element kind="textField" uuid="30abdf44-d8a9-49b9-829e-288c5f2701a8" x="370" y="0" width="60" height="20" style="cellNormal">
+							<expression><![CDATA[$F{hourClass}]]></expression>
+						</element>
+						<element kind="textField" uuid="eb8744f9-9cf9-42eb-8dc3-e1cc3ce22225" x="430" y="0" width="50" height="20" style="cellNormal">
+							<expression><![CDATA[$F{jobClass}]]></expression>
+						</element>
+						<element kind="textField" uuid="7728f406-06b3-4421-aab4-085f80b46613" x="480" y="0" width="75" height="20" style="cellNormal">
+							<expression><![CDATA[$F{hours}]]></expression>
+						</element>
+						<element kind="textField" uuid="cbb165de-a5ce-4e95-b9bc-4bee538be15c" x="555" y="0" width="75" height="20" style="cellNormal">
+							<expression><![CDATA[$F{otHours}]]></expression>
+						</element>
+						<element kind="textField" uuid="81318407-0a1d-46c4-9862-540356f93686" x="630" y="0" width="75" height="20" style="cellNormal">
+							<expression><![CDATA[$F{dtHours}]]></expression>
+						</element>
+						<element kind="textField" uuid="9f6e6099-86ea-4220-aa2c-ea057e9ef8e0" x="705" y="0" width="97" height="20" style="cellNormal">
+							<expression><![CDATA[$F{amount}]]></expression>
+						</element>
+					</contents>
+				</component>
+			</element>
+			<element kind="frame" uuid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" positionType="Float" mode="Opaque" x="0" y="20" width="802" height="20" backcolor="#E0E0E0">
+				<element kind="staticText" uuid="a712c4d6-8f0a-4b2c-9d1e-f3a5b7c9d0e1" x="15" y="0" width="200" height="20" hTextAlign="Left" vTextAlign="Middle" style="bold">
+					<text><![CDATA[Grand Totals:]]></text>
+				</element>
+				<element kind="textField" uuid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" x="480" y="0" width="75" height="20" evaluationTime="Band" pattern="#,##0.00" hTextAlign="Center" vTextAlign="Middle" style="bold">
+					<expression><![CDATA[$V{MAIN_TOTAL_HOURS}]]></expression>
+				</element>
+				<element kind="textField" uuid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" x="555" y="0" width="75" height="20" evaluationTime="Band" pattern="#,##0.00" hTextAlign="Center" vTextAlign="Middle" style="bold">
+					<expression><![CDATA[$V{MAIN_TOTAL_OT}]]></expression>
+				</element>
+				<element kind="textField" uuid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" x="630" y="0" width="75" height="20" evaluationTime="Band" pattern="#,##0.00" hTextAlign="Center" vTextAlign="Middle" style="bold">
+					<expression><![CDATA[$V{MAIN_TOTAL_DT}]]></expression>
+				</element>
+				<element kind="textField" uuid="1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d" x="705" y="0" width="97" height="20" evaluationTime="Band" pattern="$#,##0.00" hTextAlign="Center" vTextAlign="Middle" style="bold">
+					<expression><![CDATA[$V{MAIN_TOTAL_AMOUNT}]]></expression>
+				</element>
+			</element>
+			<element kind="component" uuid="8e9f0123-4567-489a-bcde-f0123456789a" positionType="Float" x="0" y="44" width="802" height="20">
+				<component kind="list" printOrder="Horizontal">
+					<datasetRun uuid="9a8b7c6d-5e4f-4321-bd0f-e9a8b7c6d5e4" subDataset="ColumnPairsDS">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)((java.util.List)$P{MATRIX_DATA_LIST}).get(0))]]></dataSourceExpression>
+					</datasetRun>
+					<contents height="20" width="133">
+						<element kind="textField" uuid="a1b2c3d4-e5f6-47a8-b9c0-d1e2f3a4b5c6" mode="Opaque" x="0" y="0" width="133" height="20" backcolor="#D0D0D0" hTextAlign="Center" vTextAlign="Middle" style="bold">
+							<expression><![CDATA[$F{header}]]></expression>
+						</element>
+					</contents>
+				</component>
+			</element>
+			<element kind="component" uuid="b2c3d4e5-f6a7-48b9-c0d1-e2f3a4b5c6d7" positionType="Float" x="0" y="64" width="802" height="20">
+				<component kind="list" printOrder="Vertical">
+					<datasetRun uuid="7a2c4d6e-8f0a-4b2c-9d1e-f3a5b7c9d0e1" subDataset="MatrixRowsDS">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{MATRIX_DATA_LIST})]]></dataSourceExpression>
+					</datasetRun>
+					<contents height="20" width="802">
+						<element kind="component" uuid="c3d4e5f6-a7b8-49c0-d1e2-f3a4b5c6d7e8" x="0" y="0" width="802" height="20">
+							<component kind="list" printOrder="Horizontal">
+								<datasetRun uuid="d4e5f6a7-b8c9-40d1-e2f3-a4b5c6d7e8f9" subDataset="ColumnPairsDS">
+									<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)$F{_THIS})]]></dataSourceExpression>
+								</datasetRun>
+								<contents height="20" width="133">
+									<element kind="textField" uuid="e5f6a7b8-c9d0-41e2-f3a4-b5c6d7e8f9a0" mode="Transparent" x="0" y="0" width="133" height="20" hTextAlign="Center" vTextAlign="Middle">
+										<expression><![CDATA[$F{value}]]></expression>
+									</element>
+								</contents>
+							</component>
+						</element>
+					</contents>
+				</component>
+			</element>
+			<element kind="component" uuid="f5e6d7c8-b9a0-41e2-f3a4-b5c6d7e8f9a0" positionType="Float" x="0" y="84" width="802" height="20">
+				<component kind="list" printOrder="Horizontal">
+					<datasetRun uuid="e9a8b7c6-d5e4-4321-bd0f-7a2c4d6e8f0a" subDataset="ColumnPairsDS">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource((java.util.Collection)$P{GRAND_TOTALS_LIST})]]></dataSourceExpression>
+					</datasetRun>
+					<contents height="20" width="133">
+						<element kind="textField" uuid="fafbfcfd-fefe-4747-8a8a-9b9b9c9c9d9d" mode="Opaque" x="0" y="0" width="133" height="20" backcolor="#E0E0E0" hTextAlign="Center" vTextAlign="Middle" style="bold">
+							<expression><![CDATA[$F{value}]]></expression>
+						</element>
+					</contents>
+				</component>
+			</element>
+		</band>
+	</detail>
+</jasperReport>
